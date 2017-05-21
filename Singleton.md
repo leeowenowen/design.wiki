@@ -6,7 +6,7 @@
 
 单例的初始化通常实现有两大类：Early instantiation and Lazy instantiation.（不知道国内的饿汉和懒汉是不是就这样音译过来的）。
 饿汉模式即是提前初始化，通常的实现代码如下：
-
+```java
 class Singleton
 {
 	private static Singleton instance = new Singleton();
@@ -14,8 +14,9 @@ class Singleton
 	public static Singleton getInstance() {  return instance; }
 	public void foo(){}
 }
-
+```
 懒汉模式则是延迟初始化，即第一次被使用的时候才触发初始化。这样就会遇到一个问题：多线程初始化。为了避免多线程下的重复初始化造成生成多个单例对象引起逻辑错误，懒汉模式的初始化往往需要加锁保证逻辑的正确性，一个典型的实现如下：
+```java
 class Singleton
 {
 	private static Singleton instance;
@@ -27,7 +28,9 @@ class Singleton
 
 	public void foo(){}
 }
+```
 这种方式每次获取单例实例的时候都会进行加锁操作，保证了多线程初始化的安全性，但是显然在性能上付出了代价，更高效的一种方式是双检锁模式。
+```java
 class Singleton
 {
 	private static Singleton instance;
@@ -49,6 +52,7 @@ private Singleton() { //do initialization }
 	}
 	public void foo(){}
 }
+```
 双检锁模式下只会在单例对象未创建的时候进行加锁，一旦对象创建成功，则之后的获取就不需要加锁。
 
 单例的使用
@@ -65,8 +69,10 @@ private Singleton() { //do initialization }
 
 
 典型的使用实例：
+```java
 Local.getInstance('en-US')
 CookieManager.getInstance()
+```
 注意点：
 生命周期（创建与销毁）
 	多线程创建
