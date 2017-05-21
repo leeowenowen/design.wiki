@@ -6,7 +6,7 @@
 
 单例的初始化通常实现有两大类：Early instantiation and Lazy instantiation.（不知道国内的饿汉和懒汉是不是就这样音译过来的）。
 饿汉模式即是提前初始化，通常的实现代码如下：
-<code>
+
 class Singleton
 {
 	private static Singleton instance = new Singleton();
@@ -14,7 +14,7 @@ class Singleton
 	public static Singleton getInstance() {  return instance; }
 	public void foo(){}
 }
-</code>
+
 懒汉模式则是延迟初始化，即第一次被使用的时候才触发初始化。这样就会遇到一个问题：多线程初始化。为了避免多线程下的重复初始化造成生成多个单例对象引起逻辑错误，懒汉模式的初始化往往需要加锁保证逻辑的正确性，一个典型的实现如下：
 class Singleton
 {
