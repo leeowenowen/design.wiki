@@ -84,8 +84,8 @@ CookieManager.getInstance()
 通常使用的场景非常少。
 
 参考：
-http://www.oodesign.com/singleton-pattern.html
-http://misko.hevery.com/2008/08/17/singletons-are-pathological-liars/
+ - http://www.oodesign.com/singleton-pattern.html
+ - http://misko.hevery.com/2008/08/17/singletons-are-pathological-liars/
 
   
 
